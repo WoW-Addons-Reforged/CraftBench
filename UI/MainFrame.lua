@@ -494,6 +494,9 @@ local function get_recipe_button(i)
 			UIStyle.ApplyFont(_G[bName.."Counts"], 0)
 			UIStyle.ApplyFont(_G[bName.."Name"], 0)
 			UIStyle.ApplyFont(_G[bName.."Suffix"], 0)
+			if _G[bName.."SkillUp"] then
+				UIStyle.ApplyFont(_G[bName.."SkillUp"], -1)
+			end
 		end
 		button.cfRowBg = button:CreateTexture(nil, "BACKGROUND")
 		button.cfRowBg:SetAllPoints(button)
@@ -852,6 +855,7 @@ function CraftBench:UpdateTradeSkillWindow()
 			local levelText = _G[button:GetName() .. "Level"]
 			local countText = _G[button:GetName() .. "Counts"]
 			local suffixText = _G[button:GetName() .. "Suffix"]
+			local skillUpText = _G[button:GetName() .. "SkillUp"]
 			local buttonExpand = _G[button:GetName() .. "Expand"]
 			local buttonFavorite = _G[button:GetName() .. "Favorite"]
 			local subSkillRankBar = _G[button:GetName() .. "SubSkillRankBar"]
@@ -880,6 +884,10 @@ function CraftBench:UpdateTradeSkillWindow()
 			countText:SetWidth(10)
 			suffixText:SetText("")
 			suffixText:Hide()
+			if skillUpText then
+				skillUpText:SetText("")
+				skillUpText:Hide()
+			end
 			subSkillRankBar:Hide()
 			if skill.subGroup then
 				levelText:SetWidth(math.max(skill.depth * 6, 2))
@@ -1048,10 +1056,14 @@ function CraftBench:UpdateTradeSkillWindow()
 				local diff = skill.difficulty or (skill.skillData and skill.skillData.difficulty)
 				if diff and diff ~= "trivial" and diff ~= "header" and self.GetSkillUpChance then
 					local chance = self:GetSkillUpChance(recipe, nil, diff)
-					if chance and chance > 0 then
+					if chance and chance > 0 and skillUpText then
 						local pct = math.floor(chance * 100 + 0.5)
 						local pctColor = (pct >= 80 and "|cffff8040") or (pct >= 40 and "|cffffff00") or "|cff40bf40"
-						text = text .. " " .. pctColor .. pct .. "%|r"
+						skillUpText:SetText(pctColor .. pct .. "%|r")
+						if UIStyle and UIStyle.ApplyFont then
+							UIStyle.ApplyFont(skillUpText, -1)
+						end
+						skillUpText:Show()
 					end
 				end
 --

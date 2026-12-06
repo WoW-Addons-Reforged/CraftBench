@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-06
+
+### Fixed
+- **Nil Queue Command Guard (`Core/CraftBenchQueue.lua`)**: Guarded `CraftBench:RemoveFromQueue(index)` against `nil` `queue`, out-of-range/already-removed `command` entries, and missing `recipe` / `reagentsInQueue` tables to prevent `attempt to index local 'command' (a nil value)` when removing queued items.
+
+### Changed
+- **Aligned Skill-Up Percentage Column in Recipe List (`UI/MainFrame.xml`, `UI/MainFrame.lua`)**: Moved skill-up percentages (`100%`, `48%`, etc.) out of the recipe name string into their own right-aligned `$parentSkillUp` column (`36px` wide, anchored left of `$parentCounts`) so percentages align cleanly without shifting level or craftable count columns.
+
 ## [1.0.0] - 2026-11-18
 
 ### Fixed

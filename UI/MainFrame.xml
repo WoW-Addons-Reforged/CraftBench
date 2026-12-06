@@ -328,6 +328,19 @@
 					</Anchors>
 					<Color r="1" g="1" b="1" a="1" />
 				</FontString>
+				<FontString name="$parentSkillUp" inherits="GameFontNormal" justifyH="RIGHT">
+					<Size>
+						<AbsDimension x="36" y="0" />
+					</Size>
+					<Anchors>
+						<Anchor point="RIGHT" relativeTo="$parentCounts" relativePoint="LEFT">
+							<Offset>
+								<AbsDimension x="-4" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="1" a="1" />
+				</FontString>
 				<FontString name="$parentName" inherits="GameFontNormal" justifyH="LEFT">
 					<Anchors>
 						<Anchor point="LEFT" relativeTo="$parentLevel" relativePoint="RIGHT">
@@ -335,13 +348,21 @@
 								<AbsDimension x="4" y="0"/>
 							</Offset>
 						</Anchor>
-						<Anchor point="RIGHT" relativeTo="$parentCounts" relativePoint="LEFT" />
+						<Anchor point="RIGHT" relativeTo="$parentSkillUp" relativePoint="LEFT">
+							<Offset>
+								<AbsDimension x="-4" y="0"/>
+							</Offset>
+						</Anchor>
 					</Anchors>
 					<Color r="1" g="1" b="1" a="1" />
 				</FontString>
 				<FontString name="$parentSuffix" inherits="GameFontNormal" justifyH="RIGHT">
 					<Anchors>
-						<Anchor point="RIGHT" relativeTo="$parentCounts" relativePoint="LEFT" />
+						<Anchor point="RIGHT" relativeTo="$parentSkillUp" relativePoint="LEFT">
+							<Offset>
+								<AbsDimension x="-4" y="0"/>
+							</Offset>
+						</Anchor>
 					</Anchors>
 					<Color r="1" g="1" b="1" a="1" />
 				</FontString>

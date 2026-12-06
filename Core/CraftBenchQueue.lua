@@ -325,15 +325,23 @@ end
 
 function CraftBench:RemoveFromQueue(index)
 	--DA.DEBUG(0,"RemoveFromQueue("..tostring(index)..")")
-	local queue = self.db.realm.queueData[self.currentPlayer]
-	local command = queue[index]
-	local reagentsInQueue = self.db.realm.reagentsInQueue[CraftBench.currentPlayer]
+	local queue = self.db.realm.queueData and self.db.realm.queueData[self.currentPlayer]
+	if not queue then
+		return 0
+	end
+	local command = index and queue[index]
+	if not command then
+		return #queue or 0
+	end
+	local reagentsInQueue = self.db.realm.reagentsInQueue and self.db.realm.reagentsInQueue[CraftBench.currentPlayer]
 	if command.op == "iterate" then
 		local recipe = self:GetRecipe(command.recipeID)
 		if not command.count then
 			command.count = 1
 		end
-		reagentsInQueue[recipe.itemID] = (reagentsInQueue[recipe.itemID] or 0) - recipe.numMade * command.count
+		if recipe and reagentsInQueue and recipe.itemID then
+			reagentsInQueue[recipe.itemID] = (reagentsInQueue[recipe.itemID] or 0) - (recipe.numMade or 1) * command.count
+		end
 	end
 	table.remove(queue, index)
 	self:AdjustInventory()
