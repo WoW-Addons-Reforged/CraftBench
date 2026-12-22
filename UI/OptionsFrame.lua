@@ -538,17 +538,27 @@ local function renderOptionGroup(parent, optTable, parentChain, basePath, startY
 			if UIStyle then UIStyle.ApplyFont(lbl, -1) end
 			y = y - (lbl:GetStringHeight() or 14) - 4
 
+			local ebWidth = (opt.width == "full") and math.max(250, contentWidth - 4) or 250
 			local eb
 			if UIStyle and UIStyle.CreateEditBox then
-				eb = UIStyle.CreateEditBox(parent, 250, 22, "")
+				eb = UIStyle.CreateEditBox(parent, ebWidth, 22, "")
 			else
 				eb = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
-				eb:SetSize(250, 22)
+				eb:SetSize(ebWidth, 22)
 				eb:SetAutoFocus(false)
 			end
 			eb:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, y)
 			local curVal = resolveMethod(opt, parentChain, "get", info) or ""
 			eb:SetText(tostring(curVal))
+			if opt.arg == "copyable" then
+				eb:SetCursorPosition(0)
+				eb:SetScript("OnEditFocusGained", function(self)
+					self:HighlightText()
+				end)
+				eb:SetScript("OnEscapePressed", function(self)
+					self:ClearFocus()
+				end)
+			end
 			if disabled then
 				eb:Disable()
 				eb:SetAlpha(0.45)

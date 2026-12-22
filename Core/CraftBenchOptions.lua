@@ -2628,6 +2628,117 @@ CraftBench.options =
 				},
 			},
 		},
+		about = {
+			type = 'group',
+			name = L["ABOUT_TITLE"] or "About",
+			order = 999,
+			args = {
+				header = {
+					type = 'header',
+					name = "CraftBench v" .. tostring(CraftBench.version or "1.0.1"),
+					order = 1,
+				},
+				info = {
+					type = 'description',
+					fontSize = 'medium',
+					order = 2,
+					name = function()
+						return string.format(
+							"|cffffd100%s:|r gOOvER\n|cffffd100%s:|r GNU General Public License v3.0 (GPL-3.0)\n"
+								.. "|cffffd100%s:|r Based on Skillet (yossa, bsmorgan, lilsparky, nogudnik, Slartie)",
+							L["ABOUT_AUTHOR"] or "Author",
+							L["ABOUT_LICENSE"] or "License",
+							L["ABOUT_CREDITS"] or "Credits"
+						)
+					end,
+				},
+				links_header = {
+					type = 'header',
+					name = L["ABOUT_LINKS"] or "Project Links",
+					order = 10,
+				},
+				links_hint = {
+					type = 'description',
+					order = 11,
+					name = "|cffaaaaaa" .. (L["ABOUT_COPY_HINT"] or "Click any link field and press Ctrl+C to copy it.") .. "|r",
+				},
+				link_github = {
+					type = 'input',
+					width = 'full',
+					arg = 'copyable',
+					name = L["ABOUT_GITHUB"] or "GitHub Repository",
+					desc = L["ABOUT_COPY_HINT"] or "Click any link field and press Ctrl+C to copy it.",
+					get = function() return "https://github.com/WoW-Addons-Reforged/CraftBench" end,
+					set = function() end,
+					order = 12,
+				},
+				link_issues = {
+					type = 'input',
+					width = 'full',
+					arg = 'copyable',
+					name = L["ABOUT_ISSUES"] or "Issue Tracker",
+					desc = L["ABOUT_COPY_HINT"] or "Click any link field and press Ctrl+C to copy it.",
+					get = function() return "https://github.com/WoW-Addons-Reforged/CraftBench/issues" end,
+					set = function() end,
+					order = 13,
+				},
+				link_curseforge = {
+					type = 'input',
+					width = 'full',
+					arg = 'copyable',
+					name = L["ABOUT_CURSEFORGE"] or "CurseForge",
+					desc = L["ABOUT_COPY_HINT"] or "Click any link field and press Ctrl+C to copy it.",
+					get = function() return "https://www.curseforge.com/wow/addons/craftbench" end,
+					set = function() end,
+					order = 14,
+				},
+				link_wago = {
+					type = 'input',
+					width = 'full',
+					arg = 'copyable',
+					name = L["ABOUT_WAGO"] or "Wago.io",
+					desc = L["ABOUT_COPY_HINT"] or "Click any link field and press Ctrl+C to copy it.",
+					get = function() return "https://addons.wago.io/addons/craftbench" end,
+					set = function() end,
+					order = 15,
+				},
+				donate_header = {
+					type = 'header',
+					name = L["ABOUT_DONATIONS"] or "Support & Donations",
+					order = 20,
+				},
+				link_donate = {
+					type = 'input',
+					width = 'full',
+					arg = 'copyable',
+					name = L["ABOUT_DONATE_GOOVER"] or "Donate (goover.dev)",
+					desc = L["ABOUT_COPY_HINT"] or "Click any link field and press Ctrl+C to copy it.",
+					get = function() return "https://donate.goover.dev" end,
+					set = function() end,
+					order = 21,
+				},
+				link_kofi = {
+					type = 'input',
+					width = 'full',
+					arg = 'copyable',
+					name = L["ABOUT_KOFI"] or "Ko-fi",
+					desc = L["ABOUT_COPY_HINT"] or "Click any link field and press Ctrl+C to copy it.",
+					get = function() return "https://ko-fi.com/goover" end,
+					set = function() end,
+					order = 22,
+				},
+				link_bmc = {
+					type = 'input',
+					width = 'full',
+					arg = 'copyable',
+					name = L["ABOUT_BMC"] or "Buy Me a Coffee",
+					desc = L["ABOUT_COPY_HINT"] or "Click any link field and press Ctrl+C to copy it.",
+					get = function() return "https://www.buymeacoffee.com/goover" end,
+					set = function() end,
+					order = 23,
+				},
+			},
+		},
 		bagclear = {
 			type = 'execute',
 			name = "bagclear",
@@ -2658,6 +2769,7 @@ function CraftBench:ConfigureOptions()
 	acecfg:RegisterOptionsTable("CraftBench Processing", self.options.args.processing)
 	acecfg:RegisterOptionsTable("CraftBench Profiles", LibStub("AceDBOptions-3.0"):GetOptionsTable(self.db))
 	acecfg:RegisterOptionsTable("CraftBench Plugins", CraftBench.pluginsOptions)
+	acecfg:RegisterOptionsTable("CraftBench About", self.options.args.about)
 	acecfg:RegisterOptionsTable("CraftBenchGUI", {
 		type = "group",
 		name = "CraftBench",
@@ -2670,6 +2782,7 @@ function CraftBench:ConfigureOptions()
 			tools = self.options.args.tools,
 			plugins = CraftBench.pluginsOptions,
 			profiles = LibStub("AceDBOptions-3.0"):GetOptionsTable(self.db),
+			about = self.options.args.about,
 		},
 	})
 	local acedia = LibStub("AceConfigDialog-3.0")
@@ -2679,6 +2792,7 @@ function CraftBench:ConfigureOptions()
 	acedia:AddToBlizOptions("CraftBench Processing", L["Material Processing"], "CraftBench")
 	acedia:AddToBlizOptions("CraftBench Profiles", L["Profiles"], "CraftBench")
 	acedia:AddToBlizOptions("CraftBench Plugins", L["Plugins"], "CraftBench")
+	acedia:AddToBlizOptions("CraftBench About", L["ABOUT_TITLE"] or "About", "CraftBench")
 end
 
 --
