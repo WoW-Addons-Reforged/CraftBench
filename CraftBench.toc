@@ -12,9 +12,10 @@
 ## Notes: All-in-One Profession, Crafting & Material-Processing Suite
 ## Notes-deDE: All-in-One Suite für Berufe, Crafting-Warteschlange und Materialverarbeitung
 ## Notes-esES: Suite todo en uno para profesiones y fabricación
+## Notes-frFR: Suite tout-en-un pour les métiers, l'artisanat et le traitement des matériaux
 ## Notes-ruRU: Универсальный интерфейс профессий и крафта
 ## Author: gOOvER
-## Version: 1.0.1
+## Version: 1.1.0
 ## Category-enUS: Professions
 ## Category-deDE: Berufe
 ## Category-esES: Profesiones

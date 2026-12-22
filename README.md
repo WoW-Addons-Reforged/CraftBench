@@ -73,7 +73,7 @@ All integrations are **optional** and automatically activate only when the respe
 | **Baganator / Syndicator, BetterBags, Bagnon, Combuctor, ArkInventory, AdiBags, LiteBag** | Hooks bag & bank item slot frames to enable one-click modifier-key Material Processing (Disenchant, Prospect, Mill, Pick Lock) and reads `Syndicator` cross-character counts when available |
 | **Pawn** | Reads Pawn equipment upgrade scores/scales (`PawnGetItemData`) to display upgrade value info in craftable item tooltips |
 
-## Attribution & License
-**CraftBench** is based on **Skillet** (by *yossa*, *bsmorgan*, *lilsparky*, *nogudnik*, and *Slartie*) and licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE.txt](LICENSE.txt) for details.
+## Attribution, Contributors & License
+**CraftBench** is based on **Skillet** (by *yossa*, *bsmorgan*, *lilsparky*, *nogudnik*, and *Slartie*) and licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE.txt](LICENSE.txt) for details and [CONTRIBUTORS.md](CONTRIBUTORS.md) for a full list of contributors (including community localizations such as French `frFR` by [RomainDel59](https://github.com/RomainDel59)).
 
 Special thanks for the inspiration and ideas behind key features go to **Molinari** (one-click modifier-key material processing) and **[ForeverArtisan](https://www.curseforge.com/wow/addons/foreverartisan)** (fishing tracker, catch log, auto-lure, and pole/weapon swap).

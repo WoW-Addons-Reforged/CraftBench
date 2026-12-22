@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Complete French (`frFR`) Localization (`Locale/Locale-frFR.lua`, `CraftBench.toc`)**: Added full French localization covering all 556 keys (including official French WoW terminology and the new About tab) plus localized TOC notes, contributed by [@RomainDel59](https://github.com/RomainDel59) ([#1](https://github.com/WoW-Addons-Reforged/CraftBench/issues/1)).
+- **About / Über Options Tab (`Core/CraftBenchOptions.lua`, `UI/OptionsFrame.lua`, `Locale/Locale-enUS.lua`, `Locale/Locale-deDE.lua`, `Locale/Locale-frFR.lua`)**: Added a dedicated `About` (`Über` / `À propos`) tab to the native Dark-Gold options window (and Blizzard Settings) showing version, author, GPL-3.0 license, credits, and full-width auto-selectable copyable links for GitHub, Issue Tracker, CurseForge, Wago.io, and Donations (`donate.goover.dev`, Ko-fi, Buy Me a Coffee).
+
 ## [1.0.1] - 2026-12-06
 
 ### Fixed
