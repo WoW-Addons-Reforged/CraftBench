@@ -20,6 +20,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 CraftBench.NewsName = "CraftBench News"
 CraftBench.NewsData = {
 	{
+		version = "1.1.0",
+		data = {
+			{
+				name = "Highlights",
+				data = {
+					{ header = "Complete French (frFR) Localization", body = "Full French translation covering all 556 strings with official French WoW terminology, contributed by RomainDel59." },
+					{ header = "About Options Tab", body = "New dedicated About tab in the Dark-Gold options window with version info, credits, and copyable project & support links." },
+				},
+			},
+		},
+	},
+	{
 		version = "1.0.0",
 		data = {
 			{
